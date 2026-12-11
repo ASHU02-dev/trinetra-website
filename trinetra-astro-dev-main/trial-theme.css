@@ -1,0 +1,220 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap');
+
+:root {
+  --bg-main: #F8F8F0;
+  --bg-card: #F8F8F8;
+  --bg-alt: #F7F2EB;
+  --text-main: #302018;
+  --paragraph-color: #302018;
+  --secondary-text-color: #A89890;
+  --text-primary: var(--text-main);
+  --text-secondary: var(--secondary-text-color);
+  --text-subtle: var(--secondary-text-color);
+  --text-muted: var(--secondary-text-color);
+  --gold-primary: #C92345;
+  --gold-light: #C92345;
+  --accent-primary: #C92345;
+  --button-text: #F8F8F0;
+  --button-hover: #A91E3A;
+  --accent-secondary: #C92345;
+  --border-color: #D4C4C4;
+  --footer-bg: #302018;
+  --footer-text: #F8F8F0;
+  --button-primary: #302018;
+  --border-soft: #D4C4C4;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background: var(--bg-main) !important;
+  color: var(--paragraph-color);
+}
+
+body {
+  cursor: auto;
+  font-family: 'Roboto', Arial, sans-serif;
+}
+
+.app {
+  background: var(--bg-main) !important;
+  color: var(--text-main) !important;
+}
+
+.loading-screen {
+  background: var(--bg-main) !important;
+}
+
+.loading-screen h1,
+.logo,
+.main-title,
+.section-title,
+.final-section h2,
+.card h3,
+.price-card h3,
+.why-card h3 {
+  color: var(--text-main) !important;
+  text-shadow: none !important;
+}
+
+.tagline,
+.small-heading,
+.hero-text,
+.offer,
+.card p,
+.price-card p,
+.review-card p,
+.why-card p,
+.final-section p,
+.section {
+  color: var(--paragraph-color) !important;
+}
+
+.navbar {
+  background: var(--bg-main) !important;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.lang-btn,
+.insta-btn,
+.secondary-btn {
+  color: var(--text-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+.lang-active,
+.lang-btn:hover,
+.insta-btn:hover {
+  color: var(--accent-primary) !important;
+  background: var(--bg-card) !important;
+  border-color: var(--accent-secondary) !important;
+}
+
+.card,
+.price-card,
+.review-card,
+.why-card {
+  color: var(--text-main) !important;
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+  box-shadow: 0 8px 24px rgba(48, 32, 24, 0.06) !important;
+}
+
+.section,
+.section:nth-child(even),
+.card.highlighted {
+  background-color: var(--bg-alt) !important;
+}
+
+.price-card.premium {
+  color: var(--button-text) !important;
+  background: var(--accent-primary) !important;
+  border-color: var(--accent-primary) !important;
+}
+
+.price-card.premium h3,
+.price-card.premium p {
+  color: var(--button-text) !important;
+}
+
+.primary-btn,
+.price-btn {
+  color: var(--button-text) !important;
+  background: var(--accent-primary) !important;
+  box-shadow: none !important;
+}
+
+.primary-btn:hover,
+.price-btn:hover {
+  background: var(--button-hover) !important;
+}
+
+.popular-badge,
+.gold-line {
+  color: var(--text-main) !important;
+  background: var(--accent-secondary) !important;
+}
+
+.booking-popup {
+  color: var(--text-main) !important;
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+.booking-popup p {
+  color: var(--text-main) !important;
+}
+
+.booking-popup a,
+.card-cta,
+.stars-row {
+  color: var(--accent-secondary) !important;
+}
+
+.background-glow,
+.smoke,
+.stars {
+  display: none !important;
+}
+
+.energy-orb {
+  background: radial-gradient(circle, var(--accent-secondary) 0%, var(--accent-primary) 55%, var(--button-hover) 100%) !important;
+}
+
+.energy-ring {
+  border-color: rgba(201, 35, 69, 0.42) !important;
+}
+
+.kundli-form h2,
+.kundli-results h2,
+.kundli-chart-title,
+.kundli-tag.moon {
+  color: var(--text-main) !important;
+}
+
+.kundli-form label,
+.kundli-subtitle,
+.kundli-table th,
+.kundli-table td,
+.kundli-dasha-current {
+  color: var(--text-main) !important;
+}
+
+.kundli-form input,
+.kundli-form select {
+  color: var(--text-main) !important;
+  background-color: var(--bg-main) !important;
+  border-color: var(--border-color) !important;
+}
+
+.kundli-form select option {
+  color: var(--text-main) !important;
+  background: var(--bg-card) !important;
+}
+
+.kundli-tag,
+.kundli-dasha-current {
+  color: var(--text-main) !important;
+  background: var(--bg-card) !important;
+  border-color: var(--border-color) !important;
+}
+
+.kundli-table th,
+.kundli-table td {
+  border-color: var(--border-color) !important;
+}
+
+.app footer {
+  --text-primary: var(--footer-text);
+  --text-secondary: #F7F2EB;
+  --text-subtle: #D4C4C4;
+  --text-muted: #F7F2EB;
+  background: var(--footer-bg) !important;
+  color: var(--footer-text) !important;
+  border-color: var(--border-color) !important;
+}
+
+.app footer .text-gold-gradient {
+  color: var(--footer-text) !important;
+}

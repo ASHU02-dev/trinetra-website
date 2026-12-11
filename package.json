@@ -1,22 +1,20 @@
 {
-  "name": "astrotrinetra-v2",
+  "name": "trinetra-unified-workspace",
+  "version": "1.0.0",
   "private": true,
-  "version": "2.0.0",
-  "type": "module",
+  "description": "Unified development workspace for the Trinetra website, astrology app, and backend.",
+  "workspaces": [
+    "trinetra-astro-dev-main",
+    "trinetra-backend-main",
+    "trinetra-website-main/trinetra-website-main"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "dependencies": {
-    "lucide-react": "^0.378.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
-  },
-  "devDependencies": {
-    "@types/react": "^18.3.3",
-    "@types/react-dom": "^18.3.0",
-    "@vitejs/plugin-react": "^4.2.1",
-    "vite": "^5.2.11"
+    "dev": "node scripts/dev.mjs",
+    "dev:site": "vite --host 0.0.0.0 --port 5173 --strictPort",
+    "dev:website": "npm run dev:site",
+    "dev:kundli": "npm run dev --workspace=trinetra -- --host 0.0.0.0",
+    "dev:backend": "npm run dev --workspace=trinetra-backend",
+    "build": "vite build && npm run build --workspace=trinetra",
+    "start:backend": "npm run start --workspace=trinetra-backend"
   }
 }

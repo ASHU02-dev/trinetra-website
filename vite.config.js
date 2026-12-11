@@ -1,12 +1,18 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { resolve } from 'node:path';
+import { defineConfig } from 'vite';
+import react from '@vitejs/plugin-react';
 
-// https://vitejs.dev/config/
+const websiteRoot = resolve('trinetra-website-main/trinetra-website-main');
+
 export default defineConfig({
   plugins: [react()],
-  publicDir: 'deploy-public',
+  publicDir: resolve(websiteRoot, 'deploy-public'),
   server: {
+    host: true,
     port: 5173,
-    host: true
-  }
-})
+    strictPort: true,
+    proxy: {
+      '/api': 'http://localhost:4000',
+    },
+  },
+});
