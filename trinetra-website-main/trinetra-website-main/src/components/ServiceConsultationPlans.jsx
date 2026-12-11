@@ -190,8 +190,8 @@ export default function ServiceConsultationPlans({ lang = 'en', currency, conten
                 <Icon size={18} />
               </div>
               <div>
-                <strong>{en}</strong>
-                <small>{hi}</small>
+                <strong>{isHindi ? hi : en}</strong>
+                <small>{isHindi ? en : hi}</small>
               </div>
             </div>
           ))}

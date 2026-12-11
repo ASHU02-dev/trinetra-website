@@ -61,26 +61,62 @@ const PACKS = [
 ];
 
 const DIVINE_BENEFITS = [
-  { icon: ShieldCheck, title: 'Akaal Apda Se Raksha', note: 'Sudden Calamities' },
-  { icon: Eye, title: 'Buri Nazar & Negative Energy', note: 'Se Suraksha' },
-  { icon: Sparkles, title: 'Sakaratmakta, Shanti', note: '& Mansik Sthirta' },
-  { icon: Users, title: 'Parivar Ki Suraksha', note: '& Kalyan' },
-  { icon: TrendingUp, title: 'Sukh-Samriddhi', note: '& Prosperity' },
-  { icon: Shield, title: 'A Strong Spiritual', note: 'Protection' },
+  {
+    icon: ShieldCheck,
+    titleEn: 'Akaal Apda Se Raksha',
+    titleHi: 'अकाल आपदा से रक्षा',
+    noteEn: 'Protection from Sudden Calamities',
+    noteHi: 'आकस्मिक संकट व विपत्ति से सुरक्षा',
+  },
+  {
+    icon: Eye,
+    titleEn: 'Buri Nazar & Negative Energy',
+    titleHi: 'बुरी नजर व नकारात्मक ऊर्जा',
+    noteEn: 'Shield Against Evil Eye',
+    noteHi: 'नजर दोष व नकारात्मकता से बचाव',
+  },
+  {
+    icon: Sparkles,
+    titleEn: 'Sakaratmakta & Shanti',
+    titleHi: 'सकारात्मकता व मानसिक शांति',
+    noteEn: 'Mental Stability & Calm',
+    noteHi: 'मन की स्थिरता व एकाग्रता',
+  },
+  {
+    icon: Users,
+    titleEn: 'Parivar Ki Suraksha',
+    titleHi: 'परिवार की सुरक्षा व कल्याण',
+    noteEn: 'Family Well-being & Care',
+    noteHi: 'संपूर्ण परिवार के मंगल की कामना',
+  },
+  {
+    icon: TrendingUp,
+    titleEn: 'Sukh-Samriddhi',
+    titleHi: 'सुख-समृद्धि व प्रगति',
+    noteEn: 'Peace & Prosperity',
+    noteHi: 'घर में सुख, शांति व उन्नति',
+  },
+  {
+    icon: Shield,
+    titleEn: 'Strong Spiritual Shield',
+    titleHi: 'सुदृढ़ आध्यात्मिक सुरक्षा कवच',
+    noteEn: 'Consecrated Protection',
+    noteHi: 'मंत्र-सिद्ध अभिमंत्रित रक्षा कवच',
+  },
 ];
 
 const CONSECRATION_POINTS = [
-  'Durga Kavach Paath ke saath',
-  'Pavitra Hom/Hawan mein Abhimantrit',
-  'Mahakaleshwar Mandir, Himachal Pradesh mein Vidhi-Vidhan se Consecrated',
-  'Seedha Mandir se Aap tak',
+  { en: 'Durga Kavach Paath ke saath', hi: 'दुर्गा कवच पाठ के साथ अभिमंत्रित' },
+  { en: 'Pavitra Hom/Hawan mein Abhimantrit', hi: 'पवित्र होम व हवन में सिद्ध किया गया' },
+  { en: 'Mahakaleshwar Mandir, Himachal Pradesh mein Vidhi-Vidhan se Consecrated', hi: 'महाकालेश्वर मंदिर, हिमाचल प्रदेश में विधि-विधान से अभिमंत्रित' },
+  { en: 'Seedha Mandir se Aap tak', hi: 'सीधे मंदिर से आपके घर तक' },
 ];
 
 const SPECIAL_CATEGORIES = [
-  { icon: Baby, title: 'New Born Babies', tag: 'Baal Suraksha Anushthan' },
-  { icon: HeartHandshake, title: 'Partners (Couple)', tag: 'Sambandh Samanvay & Raksha Vidhi' },
-  { icon: UserCheck, title: 'Old Age Person', tag: 'Aarogya & Dirghayu Prarthana' },
-  { icon: Users, title: 'Family Members', tag: 'Sampoorrn Parivar Raksha Sankalp' },
+  { icon: Baby, titleEn: 'New Born Babies', titleHi: 'नवजात शिशु', tagEn: 'Baal Suraksha Anushthan', tagHi: 'बाल सुरक्षा अनुष्ठान' },
+  { icon: HeartHandshake, titleEn: 'Partners (Couple)', titleHi: 'जीवनसाथी (कपल)', tagEn: 'Sambandh Samanvay & Raksha Vidhi', tagHi: 'संबंध समन्वय व रक्षा विधि' },
+  { icon: UserCheck, titleEn: 'Old Age Person', titleHi: 'वरिष्ठ जन', tagEn: 'Aarogya & Dirghayu Prarthana', tagHi: 'आरोग्य व दीर्घायु प्रार्थना' },
+  { icon: Users, titleEn: 'Family Members', titleHi: 'परिवार के सदस्य', tagEn: 'Sampoorrn Parivar Raksha Sankalp', tagHi: 'संपूर्ण परिवार रक्षा संकल्प' },
 ];
 
 export default function RakshaSutraProduct({ lang = 'en', currency }) {
@@ -235,7 +271,9 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
                   <div className="product-sutra-video-caption">
                     <Video size={15} />
                     <span>
-                      Aapko WhatsApp par aapke Raksha Sutra ke Consecration Process ke baad video bhi bheji jayegi.
+                      {isHindi
+                        ? 'अभिमंत्रण प्रक्रिया पूरी होने के बाद आपके रक्षा सूत्र का वीडियो WhatsApp पर भी भेजा जाएगा।'
+                        : 'Aapko WhatsApp par aapke Raksha Sutra ke Consecration Process ke baad video bhi bheji jayegi.'}
                     </span>
                   </div>
                 </div>
@@ -327,9 +365,9 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
                     </span>
                   </button>
                   <div className="product-delivery-meta">
-                    <span><Truck size={14} /> Pan India Delivery</span>
-                    <span><CalendarClock size={14} /> Delivery Within 7 – 11 Working Days</span>
-                    <span><MapPin size={14} /> Mahakaleshwar Mandir, Himachal Pradesh</span>
+                    <span><Truck size={14} /> {isHindi ? 'पूरे भारत में डिलीवरी' : 'Pan India Delivery'}</span>
+                    <span><CalendarClock size={14} /> {isHindi ? '7–11 कार्य दिवसों में डिलीवरी' : 'Delivery Within 7 – 11 Working Days'}</span>
+                    <span><MapPin size={14} /> {isHindi ? 'महाकालेश्वर मंदिर, हिमाचल प्रदेश' : 'Mahakaleshwar Mandir, Himachal Pradesh'}</span>
                   </div>
                 </div>
               </div>
@@ -338,18 +376,20 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
               <div className="glass-card product-consecration-card">
                 <div className="product-consecration-head">
                   <Flame size={18} />
-                  <h3 className="font-serif">Divine Consecration</h3>
+                  <h3 className="font-serif">{isHindi ? 'वैदिक अभिमंत्रण प्रक्रिया' : 'Divine Consecration'}</h3>
                 </div>
                 <ul className="product-consecration-list">
                   {CONSECRATION_POINTS.map((point) => (
-                    <li key={point}>
+                    <li key={point.en}>
                       <Check size={14} />
-                      <span>{point}</span>
+                      <span>{isHindi ? point.hi : point.en}</span>
                     </li>
                   ))}
                 </ul>
                 <p className="product-consecration-note">
-                  Har vyakti ke liye alag sankalp, mantra jaap aur vidhi se consecrated (abhimantrit) Raksha Sutra taiyaar kiya jaata hai.
+                  {isHindi
+                    ? 'प्रत्येक व्यक्ति के लिए अलग संकल्प, मंत्र जप और विधि से अभिमंत्रित रक्षा सूत्र तैयार किया जाता है।'
+                    : 'Har vyakti ke liye alag sankalp, mantra jaap aur vidhi se consecrated (abhimantrit) Raksha Sutra taiyaar kiya jaata hai.'}
                 </p>
               </div>
             </div>
@@ -357,14 +397,16 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
 
           {/* Divine Benefits (6 Cards) */}
           <div className="product-subsection">
-            <h3 className="font-serif product-subsection-title">Divine Benefits</h3>
+            <h3 className="font-serif product-subsection-title">
+              {isHindi ? 'प्रमुख आध्यात्मिक लाभ' : 'Divine Benefits'}
+            </h3>
             <div className="product-benefits-grid">
-              {DIVINE_BENEFITS.map(({ icon: Icon, title, note }) => (
-                <div className="glass-card product-benefit-card" key={title}>
+              {DIVINE_BENEFITS.map(({ icon: Icon, titleEn, titleHi, noteEn, noteHi }) => (
+                <div className="glass-card product-benefit-card" key={titleEn}>
                   <div className="product-benefit-icon"><Icon size={18} /></div>
                   <div>
-                    <strong>{title}</strong>
-                    <small>{note}</small>
+                    <strong>{isHindi ? titleHi : titleEn}</strong>
+                    <small>{isHindi ? noteHi : noteEn}</small>
                   </div>
                 </div>
               ))}
@@ -373,13 +415,15 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
 
           {/* Sabke Liye Vishesh Raksha Sutra (4 Cards) */}
           <div className="product-subsection">
-            <h3 className="font-serif product-subsection-title">Sabke Liye Vishesh Raksha Sutra</h3>
+            <h3 className="font-serif product-subsection-title">
+              {isHindi ? 'सबके लिए विशेष रक्षा सूत्र' : 'Sabke Liye Vishesh Raksha Sutra'}
+            </h3>
             <div className="product-categories-grid">
-              {SPECIAL_CATEGORIES.map(({ icon: Icon, title, tag }) => (
-                <div className="glass-card product-category-card" key={title}>
+              {SPECIAL_CATEGORIES.map(({ icon: Icon, titleEn, titleHi, tagEn, tagHi }) => (
+                <div className="glass-card product-category-card" key={titleEn}>
                   <div className="product-benefit-icon"><Icon size={18} /></div>
-                  <h4>{title}</h4>
-                  <span>{tag}</span>
+                  <h4>{isHindi ? titleHi : titleEn}</h4>
+                  <span>{isHindi ? tagHi : tagEn}</span>
                 </div>
               ))}
             </div>
@@ -465,7 +509,7 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
                     onChange={(event) => setOrderForm({ ...orderForm, category: event.target.value })}
                   >
                     {SPECIAL_CATEGORIES.map((cat) => (
-                      <option key={cat.title} value={cat.title}>{cat.title}</option>
+                      <option key={cat.titleEn} value={cat.titleEn}>{isHindi ? cat.titleHi : cat.titleEn}</option>
                     ))}
                     <option value="Self">Self</option>
                   </select>

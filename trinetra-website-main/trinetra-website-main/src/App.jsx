@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import VideoShowcase from './components/VideoShowcase';
+import HomeProductSpotlight from './components/HomeProductSpotlight';
 import PujaAvailability from './components/PujaAvailability';
 import ServiceConsultationPlans from './components/ServiceConsultationPlans';
 import RakshaSutraProduct from './components/RakshaSutraProduct';
@@ -20,7 +21,7 @@ import { CURRENCIES, PLANS_DATA } from './data/currencies';
 
 const resolveRoute = () => {
   const route = window.location.hash.replace(/^#\/?/, '') || 'home';
-  if (route === 'puja-havan') return 'services';
+  if (route === 'puja-havan' || route === 'raksha-sutra') return 'services';
   if (route === 'pricing') return 'consultation';
   return ['home', 'services', 'kundli', 'milan', 'rashifal', 'consultation'].includes(route) ? route : 'home';
 };
@@ -42,8 +43,8 @@ export default function App() {
       const rawRoute = window.location.hash.replace(/^#\/?/, '') || 'home';
       setPage(resolveRoute());
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (rawRoute === 'puja-havan') {
-        window.setTimeout(() => document.getElementById('puja-havan')?.scrollIntoView(), 50);
+      if (rawRoute === 'puja-havan' || rawRoute === 'raksha-sutra') {
+        window.setTimeout(() => document.getElementById(rawRoute)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
       }
     };
     window.addEventListener('hashchange', syncPage);
@@ -77,6 +78,7 @@ export default function App() {
       {page === 'home' && <>
         <Hero content={content} onBookClick={() => handleOpenBooking(PLANS_DATA[1])} />
         <VideoShowcase lang={lang} />
+        <HomeProductSpotlight lang={lang} />
         <section className="tools-directory"><div className="container"><span className="badge-editorial">{lang === 'hi' ? 'निःशुल्क वैदिक टूल्स' : 'FREE VEDIC TOOLS'}</span><h2 className="font-serif">{lang === 'hi' ? 'अपना फ्री टूल चुनें' : 'Choose a free tool'}</h2><div className="tools-directory-grid">
           <a className="tool-directory-card featured" href="#/kundli"><strong>{content.nav.kundli}</strong><span>{lang === 'hi' ? 'जन्म कुंडली और ग्रह स्थिति विवरण' : 'Birth chart and planetary details'}</span><b>{lang === 'hi' ? 'कुंडली खोलें →' : 'Open Kundli →'}</b></a>
           <a className="tool-directory-card featured" href="#/milan"><strong>{lang === 'hi' ? 'फ्री कुंडली मिलान' : 'Free Kundli Milan'}</strong><span>{lang === 'hi' ? 'विवाह संगतता और गुण मिलान' : 'Compatibility and guna matching'}</span><b>{lang === 'hi' ? 'मिलान खोलें →' : 'Open Milan →'}</b></a>

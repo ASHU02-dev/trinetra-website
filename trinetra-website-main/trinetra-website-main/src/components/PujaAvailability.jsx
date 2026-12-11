@@ -81,6 +81,7 @@ export default function PujaAvailability({ lang = 'en' }) {
     lakshmi: 'माँ लक्ष्मी पूजा और धन मार्गदर्शन',
     lakshmiText: 'माँ लक्ष्मी पूजन और कुंडली आधारित धन-संबंधी उपाय पूछें। धन लाभ की गारंटी नहीं दी जाती।',
     consultation: 'पूजा और कुंडली परामर्श पूछें',
+    illustrative: 'प्रतीकात्मक दृश्य',
     modalTitle: 'उपलब्धता पूछें',
     city: 'शहर *',
     state: 'राज्य *',
@@ -104,6 +105,7 @@ export default function PujaAvailability({ lang = 'en' }) {
     lakshmi: 'Lakshmi Puja & wealth guidance',
     lakshmiText: 'Ask about Lakshmi Puja and kundli-based guidance for financial well-being. No financial outcome is guaranteed.',
     consultation: 'Ask about puja or kundli guidance',
+    illustrative: 'Illustrative visual',
     modalTitle: 'Check puja availability',
     city: 'City *',
     state: 'State *',
@@ -135,13 +137,13 @@ export default function PujaAvailability({ lang = 'en' }) {
 
               <h3 className="font-serif puja-subheading">{copy.havan}</h3>
               <div className="puja-offering-grid">
-                {offerings.map(({ id, title, hindi, description, icon: Icon }) => (
+                {offerings.map(({ id, title, hindi, description, descriptionHi, icon: Icon }) => (
                   <article className="glass-card puja-offering-card" key={id}>
                     <div className="puja-offering-icon"><Icon size={20} /></div>
-                    <div className="puja-offering-kicker">{isHindi ? hindi : 'VEDIC RITUAL'}</div>
-                    <h4 className="font-serif">{title}</h4>
+                    <div className="puja-offering-kicker">{isHindi ? title : 'VEDIC RITUAL'}</div>
+                    <h4 className="font-serif">{isHindi ? hindi : title}</h4>
                     <p>{isHindi ? descriptionHi : description}</p>
-                    <button type="button" className="btn-obsidian" onClick={() => openAvailability({ title, id })}>
+                    <button type="button" className="btn-obsidian" onClick={() => openAvailability({ title: isHindi ? hindi : title, id })}>
                       <span>{copy.check}</span><ArrowRight size={15} />
                     </button>
                   </article>
@@ -152,16 +154,16 @@ export default function PujaAvailability({ lang = 'en' }) {
             <div className="puja-visual-stack">
               <figure className="puja-photo-card glass-card">
                 <img src="/images/shuddhi-havan.jpg" alt="Illustrative visual of a traditional havan kund prepared for Shuddhi Havan" loading="lazy" />
-                <figcaption><span>Shuddhi Havan</span><small>Illustrative visual</small></figcaption>
+                <figcaption><span>{isHindi ? 'शुद्धि हवन' : 'Shuddhi Havan'}</span><small>{copy.illustrative}</small></figcaption>
               </figure>
               <figure className="puja-photo-card lakshmi-photo-card glass-card">
                 <img src="/images/lakshmi-puja.jpg" alt="Illustrative devotional visual of Lakshmi for puja information" loading="lazy" />
-                <figcaption><span>{copy.lakshmi}</span><small>Illustrative visual</small></figcaption>
+                <figcaption><span>{copy.lakshmi}</span><small>{copy.illustrative}</small></figcaption>
               </figure>
               <div className="glass-card lakshmi-guidance-card">
                 <Heart size={19} color="var(--accent-secondary)" />
                 <div><h3 className="font-serif">{copy.lakshmi}</h3><p>{copy.lakshmiText}</p></div>
-                <button type="button" className="btn-gold" onClick={() => openAvailability({ title: 'Lakshmi Puja & Kundli Wealth Guidance', id: 'lakshmi-guidance' })}>{copy.consultation}</button>
+                <button type="button" className="btn-gold" onClick={() => openAvailability({ title: copy.lakshmi, id: 'lakshmi-guidance' })}>{copy.consultation}</button>
               </div>
             </div>
           </div>

@@ -68,7 +68,7 @@ export default function Navbar({ lang, setLang, currency, setCurrency, content, 
     { id: 'services', label: content.nav.services, href: '#/services' },
     { id: 'kundli', label: content.nav.kundli, href: '#/kundli' },
     { id: 'milan', label: content.nav.milan, href: '#/milan' },
-    { id: 'rashifal', label: 'Aaj ka Rashifal', href: '#/rashifal' },
+    { id: 'rashifal', label: lang === 'hi' ? 'आज का राशिफल' : 'Aaj ka Rashifal', href: '#/rashifal' },
     { id: 'consultation', label: content.nav.pricing, href: '#/consultation' },
   ];
 

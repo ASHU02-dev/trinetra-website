@@ -1,201 +1,178 @@
-import React, { useState } from 'react';
-import { Moon, Sparkles, MessageCircle, Heart, Briefcase, Coins } from 'lucide-react';
-import { RASHIFAL_DATA } from '../data/rashifal';
+import React, { useMemo, useState } from 'react';
+import { Briefcase, Calendar, Coins, Compass, Heart, MessageCircle, Moon, Sparkles } from 'lucide-react';
+import { getDailyPanchangAndRashifal } from '../data/rashifal';
 
-export default function HoroscopeSection({ lang }) {
-  const [selectedSign, setSelectedSign] = useState(RASHIFAL_DATA[0]);
+export default function HoroscopeSection({ lang = 'en' }) {
+  const isHindi = lang === 'hi';
+  const { panchang, signs } = useMemo(() => getDailyPanchangAndRashifal(new Date()), []);
+  const [selectedSignId, setSelectedSignId] = useState(signs[0].id);
+
+  const selectedSign = signs.find((s) => s.id === selectedSignId) || signs[0];
 
   const handleWhatsAppHoroscope = () => {
-    const name = lang === 'hi' ? selectedSign.nameHi : selectedSign.nameEn;
-    const text = `✨ TRINETRA DAILY HOROSCOPE CONSULTATION ✨\n` +
+    const name = isHindi ? selectedSign.nameHi : selectedSign.nameEn;
+    const vibe = isHindi ? selectedSign.vibeHi : selectedSign.vibeEn;
+    const transit = isHindi ? selectedSign.transitTagHi : selectedSign.transitTagEn;
+    const text = `✨ TRINETRA DAILY RASHIFAL CONSULTATION ✨\n` +
       `━━━━━━━━━━━━━━━━━━━━━━━━\n` +
-      `♈ Rashi: ${name} (${selectedSign.symbol})\n` +
-      `🪐 Ruler: ${selectedSign.ruler}\n` +
-      `🔮 Cosmic Vibe: ${selectedSign.vibe}\n` +
+      `📅 Date: ${panchang.dateEn} (${panchang.tithiEn})\n` +
+      `${selectedSign.symbol} Rashi: ${name}\n` +
+      `🪐 Gochar: ${transit}\n` +
+      `🔮 Theme: ${vibe}\n` +
       `━━━━━━━━━━━━━━━━━━━━━━━━\n` +
       `Pandit Ashutosh Chamoli ji, please provide a personalized transit reading and practical guidance.`;
-    window.open(`https://wa.me/917590077820?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/917590077820?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <section id="horoscope" style={{ padding: '100px 20px', position: 'relative' }}>
+    <section id="horoscope" style={{ padding: '74px 20px 48px', position: 'relative' }}>
       <div className="container">
-        
         {/* Section Header */}
         <div className="section-header">
           <span className="badge-editorial">
             <Moon size={13} color="var(--accent-secondary)" />
-            {lang === 'hi' ? 'आज का राशिफल' : 'TODAY’S RASHIFAL'}
+            <span>{isHindi ? 'आज का पंचांग व राशिफल' : 'LIVE VEDIC PANCHANG & RASHIFAL'}</span>
           </span>
           <h2 className="font-serif">
-            {lang === 'hi' ? 'आज का राशिफल' : 'Today’s Rashifal'}
+            {isHindi ? 'आज का राशिफल' : 'Today’s Rashifal'}
           </h2>
           <p>
-            {lang === 'hi' 
-              ? 'अपनी राशि चुनें और आज के लिए एक सामान्य वैदिक ज्योतिषीय संकेत पढ़ें।'
-              : 'Choose your sign for a general Vedic astrology reflection for today.'}
+            {isHindi
+              ? 'आज के वास्तविक लाहिरी अयनांश ग्रह गोचर (चन्द्र, सूर्य, गुरु व शनि) पर आधारित दैनिक मार्गदर्शन।'
+              : 'Daily Vedic guidance calculated from today’s live Lahiri Sidereal Moon, Sun, Jupiter, and Saturn transits (Gochar).'}
           </p>
         </div>
 
+        {/* Live Today's Vedic Panchang Strip */}
+        <div className="glass-card rashifal-panchang-bar">
+          <div className="rashifal-panchang-item">
+            <Calendar size={15} />
+            <div>
+              <small>{isHindi ? 'तिथि व वार' : 'Date & Vara'}</small>
+              <strong>{isHindi ? `${panchang.dateHi} • ${panchang.varaHi}` : `${panchang.dateEn} • ${panchang.varaEn}`}</strong>
+            </div>
+          </div>
+          <div className="rashifal-panchang-item">
+            <Sparkles size={15} />
+            <div>
+              <small>{isHindi ? 'तिथि (पंचांग)' : 'Tithi'}</small>
+              <strong>{isHindi ? panchang.tithiHi : panchang.tithiEn}</strong>
+            </div>
+          </div>
+          <div className="rashifal-panchang-item">
+            <Compass size={15} />
+            <div>
+              <small>{isHindi ? 'नक्षत्र व चरण' : 'Nakshatra'}</small>
+              <strong>{isHindi ? panchang.nakshatraHi : panchang.nakshatraEn}</strong>
+            </div>
+          </div>
+          <div className="rashifal-panchang-item">
+            <Moon size={15} />
+            <div>
+              <small>{isHindi ? 'आज की चन्द्र राशि' : 'Moon Transit Rashi'}</small>
+              <strong>{isHindi ? panchang.moonSignHi : panchang.moonSignEn}</strong>
+            </div>
+          </div>
+        </div>
+
         {/* 12 Signs Selector Pills */}
-        <div 
-          style={{
-            display: 'flex',
-            gap: '8px',
-            overflowX: 'auto',
-            paddingBottom: '16px',
-            marginBottom: '32px',
-            justifyContent: 'flex-start'
-          }}
-          className="horoscope-scrollbar"
-        >
-          {RASHIFAL_DATA.map((sign) => {
+        <div className="horoscope-scrollbar rashifal-pills-row">
+          {signs.map((sign) => {
             const isSelected = selectedSign.id === sign.id;
             return (
               <button
                 key={sign.id}
-                onClick={() => setSelectedSign(sign)}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '9px 18px',
-                  borderRadius: 'var(--radius-pill)',
-                  background: isSelected 
-                    ? 'var(--accent-primary)' 
-                    : 'var(--bg-card)',
-                  border: isSelected ? '1px solid var(--accent-primary)' : '1px solid var(--border-line)',
-                  color: isSelected ? 'var(--bg-main)' : 'var(--text-muted)',
-                  cursor: 'pointer',
-                  fontWeight: 500,
-                  fontSize: '13px',
-                  whiteSpace: 'nowrap',
-                  transition: 'all 0.25s'
-                }}
+                type="button"
+                onClick={() => setSelectedSignId(sign.id)}
+                className={`rashifal-sign-pill${isSelected ? ' is-active' : ''}`}
               >
-                <span style={{ fontSize: '15px' }}>{sign.symbol}</span>
-                <span>{lang === 'hi' ? sign.nameHi : sign.nameEn}</span>
+                <span className="rashifal-sign-symbol">{sign.symbol}</span>
+                <span>{isHindi ? sign.nameHi : sign.nameEn}</span>
               </button>
             );
           })}
         </div>
 
         {/* Selected Sign Detailed Card */}
-        <div className="glass-card" style={{ padding: '40px 36px', maxWidth: '920px', margin: '0 auto' }}>
-          <div 
-            style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '20px',
-              borderBottom: '1px solid var(--border-line)',
-              paddingBottom: '20px',
-              marginBottom: '26px'
-            }}
-          >
-            <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-              <div 
-                style={{
-                  width: '56px',
-                  height: '56px',
-                  borderRadius: '12px',
-                  background: 'var(--gold-subtle)',
-                  border: '1px solid var(--gold-border)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontSize: '26px',
-                  color: 'var(--gold-light)'
-                }}
-              >
-                {selectedSign.symbol}
-              </div>
+        <div className="glass-card rashifal-detail-card">
+          <div className="rashifal-detail-header">
+            <div className="rashifal-sign-identity">
+              <div className="rashifal-sign-emblem">{selectedSign.symbol}</div>
               <div>
-                <h3 className="font-serif text-gold-gradient" style={{ fontSize: '26px', lineHeight: 1.2 }}>
-                  {lang === 'hi' ? selectedSign.nameHi : selectedSign.nameEn}
+                <h3 className="font-serif text-gold-gradient">
+                  {isHindi ? `${selectedSign.nameHi} (${selectedSign.sanskrit})` : `${selectedSign.nameEn} (${selectedSign.nameHi})`}
                 </h3>
-                <p style={{ fontSize: '12px', color: 'var(--text-muted)', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                  {selectedSign.vibe}
+                <p className="rashifal-vibe">
+                  {isHindi ? selectedSign.vibeHi : selectedSign.vibeEn}
                 </p>
+                <span className="rashifal-transit-chip">
+                  {isHindi ? selectedSign.transitTagHi : selectedSign.transitTagEn}
+                </span>
               </div>
             </div>
 
             {/* Quick Specs */}
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
-              <div style={{ background: 'var(--bg-card)', padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--border-line)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-subtle)', display: 'block' }}>{lang === 'hi' ? 'स्वामी ग्रह' : 'Ruler'}</span>
-                <span style={{ fontSize: '12px', color: 'var(--gold-light)', fontWeight: 500 }}>{selectedSign.ruler}</span>
+            <div className="rashifal-specs-grid">
+              <div className="rashifal-spec-box">
+                <small>{isHindi ? 'स्वामी ग्रह' : 'Ruler'}</small>
+                <strong>{isHindi ? selectedSign.rulerHi : selectedSign.rulerEn}</strong>
               </div>
-              <div style={{ background: 'var(--bg-card)', padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--border-line)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-subtle)', display: 'block' }}>{lang === 'hi' ? 'शुभ रंग' : 'Color'}</span>
-                <span style={{ fontSize: '12px', color: 'var(--gold-light)', fontWeight: 500 }}>{selectedSign.luckyColor}</span>
+              <div className="rashifal-spec-box">
+                <small>{isHindi ? 'तत्व' : 'Element'}</small>
+                <strong>{isHindi ? selectedSign.elementHi : selectedSign.elementEn}</strong>
               </div>
-              <div style={{ background: 'var(--bg-card)', padding: '8px 14px', borderRadius: '8px', border: '1px solid var(--border-line)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-subtle)', display: 'block' }}>{lang === 'hi' ? 'शुभ अंक' : 'Number'}</span>
-                <span style={{ fontSize: '12px', color: 'var(--gold-light)', fontWeight: 500 }}>{selectedSign.luckyNumber}</span>
+              <div className="rashifal-spec-box">
+                <small>{isHindi ? 'शुभ रंग' : 'Lucky Color'}</small>
+                <strong>{isHindi ? selectedSign.luckyColorHi : selectedSign.luckyColorEn}</strong>
+              </div>
+              <div className="rashifal-spec-box">
+                <small>{isHindi ? 'शुभ अंक' : 'Lucky No.'}</small>
+                <strong>{selectedSign.luckyNumber}</strong>
               </div>
             </div>
           </div>
 
           {/* Today's Prediction Text */}
-          <div style={{ marginBottom: '28px' }}>
-            <h4 style={{ fontSize: '13px', color: 'var(--gold-light)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 500 }}>
-              {lang === 'hi' ? 'गोचर फल एवं वैदिक सलाह' : 'Cosmic Alignment & Guidance'}
-            </h4>
-            <p style={{ fontSize: '15px', lineHeight: 1.8, color: 'var(--text-secondary)' }}>
-              {lang === 'hi' ? selectedSign.predictionHi : selectedSign.predictionEn}
-            </p>
+          <div className="rashifal-prediction-block">
+            <h4>{isHindi ? 'गोचर फल एवं वैदिक मार्गदर्शन' : 'Today’s Transit Alignment & Guidance'}</h4>
+            <p>{isHindi ? selectedSign.predictionHi : selectedSign.predictionEn}</p>
+          </div>
+
+          {/* Simple Practical Remedy */}
+          <div className="rashifal-remedy-box">
+            <strong>{isHindi ? 'आज का सरल वैदिक उपाय:' : 'Today’s Simple Vedic Remedy:'}</strong>
+            <span>{isHindi ? selectedSign.remedyHi : selectedSign.remedyEn}</span>
           </div>
 
           {/* Cosmic Score Meters */}
-          <div 
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '16px',
-              marginBottom: '32px'
-            }}
-          >
-            {/* Love */}
-            <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-line)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--gold-light)', fontSize: '13px', fontWeight: 500 }}>
-                  <Heart size={14} color="var(--accent-secondary)" />
-                  <span>{lang === 'hi' ? 'प्रेम व संबंध' : 'Love & Relations'}</span>
-                </div>
-                <span style={{ fontWeight: 500, color: 'var(--text-primary)', fontSize: '13px' }}>{selectedSign.loveScore}%</span>
+          <div className="rashifal-scores-grid">
+            <div className="rashifal-score-card">
+              <div className="rashifal-score-top">
+                <span><Heart size={14} color="var(--accent-secondary)" /> {isHindi ? 'प्रेम व संबंध' : 'Love & Relations'}</span>
+                <strong>{selectedSign.loveScore}%</strong>
               </div>
-              <div style={{ height: '4px', background: 'var(--border-color)', borderRadius: '2px', overflow: 'hidden' }}>
-                <div style={{ width: `${selectedSign.loveScore}%`, height: '100%', background: 'var(--gold-primary)' }} />
+              <div className="rashifal-score-track">
+                <div style={{ width: `${selectedSign.loveScore}%` }} />
               </div>
             </div>
 
-            {/* Career */}
-            <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-line)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--gold-light)', fontSize: '13px', fontWeight: 500 }}>
-                  <Briefcase size={14} color="var(--accent-secondary)" />
-                  <span>{lang === 'hi' ? 'करियर व व्यवसाय' : 'Career Momentum'}</span>
-                </div>
-                <span style={{ fontWeight: 500, color: 'var(--text-primary)', fontSize: '13px' }}>{selectedSign.careerScore}%</span>
+            <div className="rashifal-score-card">
+              <div className="rashifal-score-top">
+                <span><Briefcase size={14} color="var(--accent-secondary)" /> {isHindi ? 'करियर व व्यवसाय' : 'Career Momentum'}</span>
+                <strong>{selectedSign.careerScore}%</strong>
               </div>
-              <div style={{ height: '4px', background: 'var(--border-color)', borderRadius: '2px', overflow: 'hidden' }}>
-                <div style={{ width: `${selectedSign.careerScore}%`, height: '100%', background: 'var(--gold-primary)' }} />
+              <div className="rashifal-score-track">
+                <div style={{ width: `${selectedSign.careerScore}%` }} />
               </div>
             </div>
 
-            {/* Wealth */}
-            <div style={{ background: 'var(--bg-card)', padding: '16px', borderRadius: '12px', border: '1px solid var(--border-line)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--gold-light)', fontSize: '13px', fontWeight: 500 }}>
-                  <Coins size={14} color="var(--accent-secondary)" />
-                  <span>{lang === 'hi' ? 'आर्थिक स्थिरता' : 'Wealth & Finance'}</span>
-                </div>
-                <span style={{ fontWeight: 500, color: 'var(--text-primary)', fontSize: '13px' }}>{selectedSign.wealthScore}%</span>
+            <div className="rashifal-score-card">
+              <div className="rashifal-score-top">
+                <span><Coins size={14} color="var(--accent-secondary)" /> {isHindi ? 'आर्थिक स्थिरता' : 'Wealth & Finance'}</span>
+                <strong>{selectedSign.wealthScore}%</strong>
               </div>
-              <div style={{ height: '4px', background: 'var(--border-color)', borderRadius: '2px', overflow: 'hidden' }}>
-                <div style={{ width: `${selectedSign.wealthScore}%`, height: '100%', background: 'var(--gold-primary)' }} />
+              <div className="rashifal-score-track">
+                <div style={{ width: `${selectedSign.wealthScore}%` }} />
               </div>
             </div>
           </div>
@@ -203,21 +180,20 @@ export default function HoroscopeSection({ lang }) {
           {/* Action Button */}
           <div style={{ textAlign: 'center' }}>
             <button
+              type="button"
               onClick={handleWhatsAppHoroscope}
               className="btn-gold"
-              style={{ padding: '13px 30px' }}
+              style={{ padding: '12px 26px' }}
             >
               <MessageCircle size={15} />
               <span>
-                {lang === 'hi' 
-                  ? `${selectedSign.nameHi} राशि का व्यक्तिगत फलादेश जानें` 
+                {isHindi
+                  ? `${selectedSign.nameHi} राशि का व्यक्तिगत फलादेश पूछें`
                   : `Ask Pandit Ashutosh Chamoli about ${selectedSign.nameEn}`}
               </span>
             </button>
           </div>
-
         </div>
-
       </div>
     </section>
   );

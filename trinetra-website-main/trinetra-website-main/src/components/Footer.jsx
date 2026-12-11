@@ -100,10 +100,11 @@ export default function Footer({ lang, content, onBookClick }) {
               {lang === 'hi' ? 'त्वरित लिंक' : 'Spiritual Portals'}
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '14px' }}>
+              <a href="#/home" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{lang === 'hi' ? 'होम' : 'Home'}</a>
               <a href="#/services" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{content.nav.services}</a>
               <a href="#/kundli" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{content.nav.kundli}</a>
               <a href="#/milan" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{content.nav.milan}</a>
-              <a href="#/rashifal" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>Aaj ka Rashifal</a>
+              <a href="#/rashifal" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{lang === 'hi' ? 'आज का राशिफल' : 'Aaj ka Rashifal'}</a>
               <a href="#/consultation" style={{ color: 'var(--text-muted)', textDecoration: 'none' }}>{content.nav.pricing}</a>
             </div>
           </div>
@@ -114,12 +115,12 @@ export default function Footer({ lang, content, onBookClick }) {
               {lang === 'hi' ? 'विशेषज्ञ परामर्श' : 'Core Consultations'}
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', fontSize: '13px', color: 'var(--text-muted)' }}>
-              <span>• Love & Inter-caste Marriage Solution</span>
-              <span>• Career Delay & Job Transition Timing</span>
-              <span>• Manglik & Nadi Dosha Nivaran</span>
-              <span>• Foreign Settlement & Visa Combinations</span>
-              <span>• Kundli Milan & Gun Milan (36 Gunas)</span>
-              <span>• Certified Gemstone Prescription</span>
+              <span>• {lang === 'hi' ? 'प्रेम, संबंध व विवाह मार्गदर्शन' : 'Love & Inter-caste Marriage Solution'}</span>
+              <span>• {lang === 'hi' ? 'करियर, नौकरी बदलाव व व्यापार योग' : 'Career Delay & Job Transition Timing'}</span>
+              <span>• {lang === 'hi' ? 'मांगलिक व नाड़ी दोष निवारण' : 'Manglik & Nadi Dosha Nivaran'}</span>
+              <span>• {lang === 'hi' ? 'विदेश यात्रा व सैटलमेंट योग' : 'Foreign Settlement & Visa Combinations'}</span>
+              <span>• {lang === 'hi' ? 'कुंडली मिलान व 36 गुण विश्लेषण' : 'Kundli Milan & Gun Milan (36 Gunas)'}</span>
+              <span>• {lang === 'hi' ? 'प्रामाणिक रत्न व रक्षा सूत्र मार्गदर्शन' : 'Certified Gemstone & Raksha Sutra Guidance'}</span>
             </div>
           </div>
 
@@ -151,7 +152,7 @@ export default function Footer({ lang, content, onBookClick }) {
                   09:00 AM – 10:00 PM (IST)
                 </div>
                 <div style={{ fontSize: '11px', color: 'var(--text-subtle)' }}>
-                  Monday through Sunday (All 7 Days)
+                  {lang === 'hi' ? 'सोमवार से रविवार (सात दिन उपलब्ध)' : 'Monday through Sunday (All 7 Days)'}
                 </div>
               </div>
             </div>
