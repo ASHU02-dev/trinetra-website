@@ -331,11 +331,11 @@ b, strong { font-weight: 500; }
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: clamp(20px, 3.5vh, 36px);
-  min-height: clamp(560px, 78svh, 760px);
-  padding: clamp(72px, 9vh, 88px) clamp(24px, 6vw, 88px) clamp(40px, 6vh, 64px);
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: clamp(16px, 2.6vh, 26px);
+  min-height: clamp(600px, 84svh, 780px);
+  padding: clamp(68px, 8vh, 80px) clamp(24px, 6vw, 88px) clamp(44px, 6vh, 64px);
   background: var(--page-gradient);
 }
 
@@ -345,18 +345,22 @@ b, strong { font-weight: 500; }
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
 }
 
 .hero-devi-corner {
-  align-self: flex-end;
+  position: absolute;
+  top: 0;
+  right: 0;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-end;
   gap: 1px;
   color: color-mix(in srgb, var(--heading-color) 82%, var(--accent-primary));
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.02em;
   text-align: right;
@@ -364,38 +368,52 @@ b, strong { font-weight: 500; }
 
 .hero-devi-corner small {
   color: var(--text-secondary);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 400;
 }
 
 .hero-mantra-title {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
   gap: 3px;
-  max-width: 620px;
+  max-width: 600px;
 }
 
 .hero-shree-symbol {
-  font-size: clamp(15px, 1.5vw, 19px);
+  font-size: clamp(14px, 1.4vw, 17px);
   font-weight: 700;
   color: var(--accent-primary);
   line-height: 1.2;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
 
 .hero-mantra-text {
   color: var(--heading-color);
-  font-size: clamp(14px, 1.45vw, 18px);
+  font-size: clamp(13.5px, 1.3vw, 16.5px);
   font-weight: 600;
-  line-height: 1.5;
+  line-height: 1.48;
   margin: 0;
 }
 
 .hero-mantra-source {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 500;
   color: var(--text-secondary);
+}
+
+.hero-main-row {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.hero-mobile-temple {
+  display: none;
 }
 
 .hero-artwork {
@@ -403,10 +421,11 @@ b, strong { font-weight: 500; }
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background-image: url('/images/hero-temple-transparent.png');
-  background-position: right 62%;
-  background-size: auto min(74svh, 48vw);
+  background-image: url('/images/hero-temple-no-horizon-line.png');
+  background-position: right 84%;
+  background-size: auto min(72svh, 46vw);
   background-repeat: no-repeat;
+  mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent var(--hero-y-x), #000 var(--hero-fade-end), #000 100%);
   mask-image: linear-gradient(90deg, transparent 0, transparent var(--hero-y-x), #000 var(--hero-fade-end), #000 100%);
 }
@@ -419,8 +438,8 @@ b, strong { font-weight: 500; }
   pointer-events: none;
   background-image: url('/images/hero-grass-shifted.png');
   background-repeat: no-repeat;
-  background-size: auto min(74svh, 48vw);
-  background-position: var(--hero-grass-start) 62%;
+  background-size: auto min(72svh, 46vw);
+  background-position: var(--hero-grass-start) 84%;
   opacity: 0.4;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent var(--hero-y-x), #000 var(--hero-fade-end), #000 100%);
   mask-image: linear-gradient(90deg, transparent 0, transparent var(--hero-y-x), #000 var(--hero-fade-end), #000 100%);
@@ -1874,26 +1893,19 @@ select.input-bespoke option {
 
 @media (max-width: 768px) {
   .hero-section {
-    --hero-bottom-fade-start: calc(64% + min(15.2svh, 22.4vw));
-    --hero-bottom-fade-early: calc(64% + min(15.77svh, 23.24vw));
-    --hero-bottom-fade-mid: calc(64% + min(16.34svh, 24.08vw));
-    --hero-bottom-fade-32: calc(64% + min(17.1svh, 25.2vw));
-    --hero-bottom-fade-late: calc(64% + min(18.05svh, 26.6vw));
-    --hero-bottom-fade-end: calc(64% + min(19svh, 28vw));
-    --hero-grass-start: calc(clamp(200px, 58vw, 230px) + 27px);
-    --hero-y-x: clamp(285px, 76vw, 370px);
-  }
-
-  .hero-section {
-    min-height: 64svh;
-    padding: 62px 18px 34px;
-    gap: 24px;
+    min-height: 68svh;
+    padding: 58px 16px 0;
+    gap: 14px;
     justify-content: flex-start;
   }
   .hero-top-invocation {
-    gap: 8px;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 10px;
   }
   .hero-devi-corner {
+    position: static;
+    align-self: flex-end;
     font-size: 10.5px;
   }
   .hero-devi-corner small {
@@ -1901,47 +1913,70 @@ select.input-bespoke option {
   }
   .hero-mantra-title {
     width: 100%;
+    align-items: center;
+    text-align: center;
     gap: 2px;
   }
   .hero-shree-symbol {
     font-size: 14px;
   }
   .hero-mantra-text {
-    font-size: 13px;
-    line-height: 1.48;
+    font-size: 12.5px;
+    line-height: 1.45;
   }
   .hero-mantra-source {
     font-size: 10px;
   }
-  .hero-artwork {
-    background-position: 113% 76%;
-    background-size: auto min(36svh, 54vw);
-    opacity: 1;
+  .hero-artwork,
+  .hero-section::before,
+  .hero-section::after {
+    display: none;
   }
-  .hero-section::before {
-    background-size: auto min(36svh, 54vw);
-    background-position: var(--hero-grass-start) 76%;
+  .hero-main-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
   }
   .hero-content {
-    width: min(125%, 675px);
-    transform: scale(0.8);
-    transform-origin: left center;
+    width: 100%;
+    max-width: 100%;
+    transform: none;
+  }
+  .hero-kicker {
+    margin-bottom: 8px;
+    font-size: 9.5px;
   }
   .hero-headline {
-    font-size: clamp(36px, 8.8vw, 50px);
-    margin-bottom: 16px;
+    font-size: clamp(28px, 7.6vw, 36px);
+    margin-bottom: 10px;
   }
   .hero-subtitle {
-    font-size: 14.5px;
-    line-height: 1.6;
-    margin-bottom: 22px;
+    font-size: 13px;
+    line-height: 1.55;
+    margin-bottom: 16px;
   }
-  .hero-actions { gap: 10px; }
+  .hero-actions { gap: 8px; }
   .hero-actions .btn-gold,
   .hero-actions .btn-obsidian {
-    min-height: 46px;
-    padding: 12px 20px;
-    font-size: 13.5px;
+    min-height: 42px;
+    padding: 10px 15px;
+    font-size: 12.5px;
+  }
+  .hero-mobile-temple {
+    display: block;
+    width: calc(100% + 32px);
+    margin: 4px -16px 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 12%, #000 84%, transparent 100%);
+  }
+  .hero-mobile-temple-img {
+    width: 112%;
+    max-width: none;
+    height: auto;
+    display: block;
+    margin-left: -10%;
+    mix-blend-mode: multiply;
   }
 
   .tools-directory { padding: 26px 0; }

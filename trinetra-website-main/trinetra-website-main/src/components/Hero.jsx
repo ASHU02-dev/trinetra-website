@@ -50,7 +50,7 @@ export default function Hero({ content, onBookClick }) {
         </div>
 
         <div className="hero-mantra-title" aria-label="Durga Saptashati Mantra">
-          <div className="hero-shree-symbol" aria-hidden="true">॥ श्री ॥</div>
+          <span className="hero-shree-symbol" aria-hidden="true">॥ श्री ॥</span>
           <h2 className="hero-mantra-text">
             सर्वबाधाविनिर्मुक्तो धनधान्यसुतान्वितः ।
             <br />
@@ -60,25 +60,35 @@ export default function Hero({ content, onBookClick }) {
         </div>
       </div>
 
-      <div className="hero-content">
-        <span className="hero-kicker">{content.hero.badge}</span>
+      <div className="hero-main-row">
+        <div className="hero-content">
+          <span className="hero-kicker">{content.hero.badge}</span>
 
-        <h1 className="hero-headline font-serif">
-          {content.hero.titleStart}{' '}
-          <span className="hero-headline-highlight" ref={highlightRef}>{content.hero.titleHighlight}</span>
-        </h1>
+          <h1 className="hero-headline font-serif">
+            {content.hero.titleStart}{' '}
+            <span className="hero-headline-highlight" ref={highlightRef}>{content.hero.titleHighlight}</span>
+          </h1>
 
-        <p className="hero-subtitle">{content.hero.subtitle}</p>
+          <p className="hero-subtitle">{content.hero.subtitle}</p>
 
-        <div className="hero-actions">
-          <button onClick={onBookClick} className="btn-gold">
-            <span>{content.hero.ctaPrimary}</span>
-            <ArrowRight size={16} />
-          </button>
-          <a href="#/kundli" className="btn-obsidian">
-            <Compass size={16} color="var(--accent-secondary)" />
-            <span>{content.hero.ctaSecondary}</span>
-          </a>
+          <div className="hero-actions">
+            <button onClick={onBookClick} className="btn-gold">
+              <span>{content.hero.ctaPrimary}</span>
+              <ArrowRight size={16} />
+            </button>
+            <a href="#/kundli" className="btn-obsidian">
+              <Compass size={16} color="var(--accent-secondary)" />
+              <span>{content.hero.ctaSecondary}</span>
+            </a>
+          </div>
+        </div>
+
+        <div className="hero-mobile-temple" aria-hidden="true">
+          <img
+            src="/images/hero-temple-no-horizon-line.png"
+            alt=""
+            className="hero-mobile-temple-img"
+          />
         </div>
       </div>
     </header>
