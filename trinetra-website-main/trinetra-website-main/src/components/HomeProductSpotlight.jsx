@@ -34,8 +34,8 @@ export default function HomeProductSpotlight({ lang = 'en' }) {
             </h2>
             <p>
               {isHindi
-                ? 'दुर्गा कवच व हवन में अभिमंत्रित रक्षा सूत्र — पैक, लाभ और WhatsApp ऑर्डर देखें।'
-                : 'Consecrated at Mahakaleshwar Mandir — view packs, benefits & order on WhatsApp.'}
+                ? 'महाकालेश्वर मंदिर में अभिमंत्रित — हर ग्राहक को दिव्य अभिमंत्रण के समय की वीडियो WhatsApp पर भेजी जाएगी।'
+                : 'Consecrated at Mahakaleshwar Mandir — every customer is sent a video of the divine consecration ceremony on WhatsApp.'}
             </p>
           </div>
 

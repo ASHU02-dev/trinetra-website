@@ -109,6 +109,7 @@ const CONSECRATION_POINTS = [
   { en: 'Durga Kavach Paath ke saath', hi: 'दुर्गा कवच पाठ के साथ अभिमंत्रित' },
   { en: 'Pavitra Hom/Hawan mein Abhimantrit', hi: 'पवित्र होम व हवन में सिद्ध किया गया' },
   { en: 'Mahakaleshwar Mandir, Himachal Pradesh mein Vidhi-Vidhan se Consecrated', hi: 'महाकालेश्वर मंदिर, हिमाचल प्रदेश में विधि-विधान से अभिमंत्रित' },
+  { en: 'Every customer is sent a video of the Divine Consecration ceremony on WhatsApp', hi: 'हर ग्राहक को दिव्य अभिमंत्रण के समय की वीडियो WhatsApp पर भेजी जाएगी' },
   { en: 'Seedha Mandir se Aap tak', hi: 'सीधे मंदिर से आपके घर तक' },
 ];
 
@@ -187,8 +188,8 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
             <h2 className="font-serif">Mahakaleshwar Raksha Sutra™</h2>
             <p>
               {isHindi
-                ? 'अभिमंत्रित रक्षा सूत्र — एक पवित्र सूत्र, आपकी और आपके पूरे परिवार की सुरक्षा का संकल्प।'
-                : 'Consecrated Protection Thread — Ek Pavitra Sutra, Aapki Aur Aapke Poore Parivar Ki Suraksha Ka Sankalp.'}
+                ? 'अभिमंत्रित रक्षा सूत्र — एक पवित्र सूत्र, आपकी और आपके पूरे परिवार की सुरक्षा का संकल्प। हर ग्राहक को दिव्य अभिमंत्रण के समय की वीडियो WhatsApp पर भेजी जाएगी।'
+                : 'Consecrated Protection Thread — Ek Pavitra Sutra, Aapki Aur Aapke Poore Parivar Ki Suraksha Ka Sankalp. Every customer is sent a video during the Divine Consecration ceremony.'}
             </p>
           </div>
 
@@ -368,6 +369,12 @@ export default function RakshaSutraProduct({ lang = 'en', currency }) {
                     <span><Truck size={14} /> {isHindi ? 'पूरे भारत में डिलीवरी' : 'Pan India Delivery'}</span>
                     <span><CalendarClock size={14} /> {isHindi ? '7–11 कार्य दिवसों में डिलीवरी' : 'Delivery Within 7 – 11 Working Days'}</span>
                     <span><MapPin size={14} /> {isHindi ? 'महाकालेश्वर मंदिर, हिमाचल प्रदेश' : 'Mahakaleshwar Mandir, Himachal Pradesh'}</span>
+                    <span style={{ color: 'var(--accent-primary)', fontWeight: 500 }}>
+                      <Video size={14} />
+                      {isHindi
+                        ? 'हर ग्राहक को दिव्य अभिमंत्रण के समय की वीडियो भेजी जाएगी'
+                        : 'Divine Consecration Video Sent to Every Customer'}
+                    </span>
                   </div>
                 </div>
               </div>
