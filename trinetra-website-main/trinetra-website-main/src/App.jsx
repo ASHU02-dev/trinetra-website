@@ -10,6 +10,7 @@ import VedicKundli from './components/VedicKundli';
 import KundliMilan from './components/KundliMilan';
 import HoroscopeSection from './components/HoroscopeSection';
 import AstrologerProfile from './components/AstrologerProfile';
+import ReviewsSection from './components/ReviewsSection';
 import PricingPlans from './components/PricingPlans';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
@@ -85,6 +86,7 @@ export default function App() {
           <a className="tool-directory-card" href="#/rashifal"><strong>{lang === 'hi' ? 'आज का राशिफल' : 'Aaj ka Rashifal'}</strong><span>{lang === 'hi' ? 'सभी 12 राशियों का दैनिक मार्गदर्शन' : 'Daily guidance for all 12 signs'}</span><b>{lang === 'hi' ? 'आज का राशिफल पढ़ें →' : 'Read today’s forecast →'}</b></a>
         </div></div></section>
         <AstrologerProfile lang={lang} onBookClick={() => handleOpenBooking(PLANS_DATA[1])} />
+        <ReviewsSection lang={lang} />
       </>}
 
       {page === 'services' && <>
