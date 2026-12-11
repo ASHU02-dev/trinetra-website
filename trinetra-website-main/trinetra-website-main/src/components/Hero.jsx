@@ -42,6 +42,25 @@ export default function Hero({ content, onBookClick }) {
   return (
     <header className="hero-section" id="hero-section" ref={heroRef}>
       <div className="hero-artwork" aria-hidden="true" />
+
+      <div className="hero-top-invocation">
+        <div className="hero-devi-corner" aria-label="Maa Nanda Devi and Maa Dhari Devi tribute">
+          <span className="hero-devi-dot" aria-hidden="true" />
+          <span>माँ नन्दा देवी • माँ धारी देवी</span>
+          <small>Maa Nanda Devi &amp; Maa Dhari Devi</small>
+        </div>
+
+        <div className="hero-mantra-card" aria-label="Durga Saptashati Mantra">
+          <div className="hero-shree-symbol" aria-hidden="true">॥ श्री ॥</div>
+          <p className="hero-mantra-text">
+            सर्वबाधाविनिर्मुक्तो धनधान्यसुतान्वितः ।
+            <br />
+            मनुष्यो मत्प्रसादेन भविष्यति न संशयः ॥
+          </p>
+          <span className="hero-mantra-source">— श्री दुर्गा सप्तशती</span>
+        </div>
+      </div>
+
       <div className="hero-content">
         <span className="hero-kicker">{content.hero.badge}</span>
 

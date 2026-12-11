@@ -7,7 +7,7 @@ export default function Footer({ lang, content, onBookClick }) {
       style={{
         background: 'var(--footer-bg)',
         borderTop: '1px solid var(--border-line)',
-        padding: '70px 20px 100px',
+        padding: '44px 20px 38px',
         position: 'relative'
       }}
     >
@@ -17,8 +17,8 @@ export default function Footer({ lang, content, onBookClick }) {
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-            gap: '40px',
-            marginBottom: '50px'
+            gap: '28px',
+            marginBottom: '30px'
           }}
         >
           {/* Col 1: Brand */}

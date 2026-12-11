@@ -100,13 +100,13 @@ export default function PricingPlans({ lang, currency, setCurrency, onSelectPlan
                   <div 
                     style={{
                       position: 'absolute',
-                      top: '0',
+                      top: '-13px',
                       left: '50%',
-                      transform: 'translate(-50%, -50%)',
-                      background: 'var(--accent-secondary)',
-                      color: 'var(--text-main)',
+                      transform: 'translateX(-50%)',
+                      background: 'var(--heading-color)',
+                      color: '#FAF8F2',
                       padding: '5px 18px',
-                      borderRadius: 'var(--radius-pill)',
+                      borderRadius: '999px',
                       fontSize: '10px',
                       fontWeight: 500,
                       letterSpacing: '0.12em',
@@ -143,6 +143,7 @@ export default function PricingPlans({ lang, currency, setCurrency, onSelectPlan
 
                   {/* Duration & Format */}
                   <div 
+                    className="pricing-duration-box"
                     style={{
                       display: 'flex',
                       alignItems: 'center',
