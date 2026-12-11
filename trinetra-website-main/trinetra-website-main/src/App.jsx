@@ -80,13 +80,13 @@ export default function App() {
         <Hero content={content} onBookClick={() => handleOpenBooking(PLANS_DATA[1])} />
         <VideoShowcase lang={lang} />
         <HomeProductSpotlight lang={lang} />
+        <ReviewsSection lang={lang} />
+        <AstrologerProfile lang={lang} onBookClick={() => handleOpenBooking(PLANS_DATA[1])} />
         <section className="tools-directory"><div className="container"><span className="badge-editorial">{lang === 'hi' ? 'निःशुल्क वैदिक टूल्स' : 'FREE VEDIC TOOLS'}</span><h2 className="font-serif">{lang === 'hi' ? 'अपना फ्री टूल चुनें' : 'Choose a free tool'}</h2><div className="tools-directory-grid">
           <a className="tool-directory-card featured" href="#/kundli"><strong>{content.nav.kundli}</strong><span>{lang === 'hi' ? 'जन्म कुंडली और ग्रह स्थिति विवरण' : 'Birth chart and planetary details'}</span><b>{lang === 'hi' ? 'कुंडली खोलें →' : 'Open Kundli →'}</b></a>
           <a className="tool-directory-card featured" href="#/milan"><strong>{lang === 'hi' ? 'फ्री कुंडली मिलान' : 'Free Kundli Milan'}</strong><span>{lang === 'hi' ? 'विवाह संगतता और गुण मिलान' : 'Compatibility and guna matching'}</span><b>{lang === 'hi' ? 'मिलान खोलें →' : 'Open Milan →'}</b></a>
           <a className="tool-directory-card" href="#/rashifal"><strong>{lang === 'hi' ? 'आज का राशिफल' : 'Aaj ka Rashifal'}</strong><span>{lang === 'hi' ? 'सभी 12 राशियों का दैनिक मार्गदर्शन' : 'Daily guidance for all 12 signs'}</span><b>{lang === 'hi' ? 'आज का राशिफल पढ़ें →' : 'Read today’s forecast →'}</b></a>
         </div></div></section>
-        <AstrologerProfile lang={lang} onBookClick={() => handleOpenBooking(PLANS_DATA[1])} />
-        <ReviewsSection lang={lang} />
       </>}
 
       {page === 'services' && <>
