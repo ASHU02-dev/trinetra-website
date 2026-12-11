@@ -79,14 +79,6 @@ export default function Hero({ content, onBookClick }) {
             </a>
           </div>
         </div>
-
-        <div className="hero-mobile-temple" aria-hidden="true">
-          <img
-            src="/images/hero-temple-no-horizon-line.png"
-            alt=""
-            className="hero-mobile-temple-img"
-          />
-        </div>
       </div>
     </header>
   );
