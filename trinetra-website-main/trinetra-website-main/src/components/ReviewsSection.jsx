@@ -5,20 +5,20 @@ const REVIEWS_DATA = [
   {
     id: 'review-1',
     image: '/images/reviews/review-1.jpg',
-    labelEn: 'Modern Concept & Simple Remedies',
-    labelHi: 'आधुनिक दृष्टिकोण व सरल उपाय',
-    captionEn: '“Explained positively without fear, with simple practical remedies.”',
-    captionHi: '“बिना डराए सकारात्मक ढंग से समझाया और बेहद सरल उपाय बताए।”',
-    regionEn: 'Consultation • India',
-    regionHi: 'परामर्श • भारत',
+    labelEn: 'Modern & Unique',
+    labelHi: 'आधुनिक दृष्टिकोण',
+    captionEn: '“Explained positively without fear, simple remedies.”',
+    captionHi: '“बिना डराए सकारात्मक ढंग व सरल उपाय।”',
+    regionEn: 'India',
+    regionHi: 'भारत',
   },
   {
     id: 'review-2',
     image: '/images/reviews/review-2.jpg',
-    labelEn: 'Authentic Vedic Principles',
-    labelHi: 'प्रामाणिक वैदिक सिद्धांत',
-    captionEn: '“Accurate chart reading & practical guidance for career and personal life.”',
-    captionHi: '“करियर और निजी जीवन के लिए सटीक कुंडली विश्लेषण व व्यावहारिक मार्गदर्शन।”',
+    labelEn: 'Vedic Precision',
+    labelHi: 'सटीक विश्लेषण',
+    captionEn: '“Accurate chart reading & practical guidance.”',
+    captionHi: '“करियर व जीवन हेतु सटीक मार्गदर्शन।”',
     regionEn: 'Global Client',
     regionHi: 'ग्लोबल क्लाइंट',
   },
@@ -27,51 +27,63 @@ const REVIEWS_DATA = [
     image: '/images/reviews/review-3.jpg',
     labelEn: 'Clear Explanation',
     labelHi: 'स्पष्ट व्याख्या',
-    captionEn: '“Thank you so much Guru ji — very much pleased with your explanation.”',
-    captionHi: '“धन्यवाद गुरु जी — आपके समझाने के तरीके से बहुत संतुष्ट हूँ।”',
+    captionEn: '“Very much pleased with your explanation.”',
+    captionHi: '“आपके समझाने के तरीके से बहुत संतुष्ट हूँ।”',
     regionEn: 'Verified Client',
     regionHi: 'सत्यापित ग्राहक',
   },
   {
     id: 'review-4',
     image: '/images/reviews/review-4.jpg',
-    labelEn: 'Clarity & Positivity',
-    labelHi: 'स्पष्टता व सकारात्मक ऊर्जा',
-    captionEn: '“Practical remedies brought calm confidence & positive mindset in days.”',
-    captionHi: '“सरल उपायों से कुछ ही दिनों में मन शांत और सकारात्मक ऊर्जा से भर गया।”',
+    labelEn: 'Positive Shift',
+    labelHi: 'सकारात्मक ऊर्जा',
+    captionEn: '“Remedies brought calm confidence in days.”',
+    captionHi: '“कुछ ही दिनों में मन शांत व सकारात्मक हुआ।”',
     regionEn: 'Verified Client',
     regionHi: 'सत्यापित ग्राहक',
   },
   {
     id: 'review-5',
     image: '/images/reviews/review-5.jpg',
-    labelEn: 'Depth of Knowledge',
-    labelHi: 'गहन ज्योतिष ज्ञान',
-    captionEn: '“Impressed by depth of knowledge in astrology and enlightening insights.”',
-    captionHi: '“ज्योतिष के गहन ज्ञान और सटीक विश्लेषण से अत्यंत प्रभावित।”',
+    labelEn: 'Deep Insight',
+    labelHi: 'गहन ज्ञान',
+    captionEn: '“Impressed by depth of knowledge & insights.”',
+    captionHi: '“ज्योतिष के गहन ज्ञान से अत्यंत प्रभावित।”',
     regionEn: 'Global Client',
     regionHi: 'ग्लोबल क्लाइंट',
   },
   {
     id: 'review-6',
     image: '/images/reviews/review-6.jpg',
-    labelEn: 'Five-Star Guidance',
-    labelHi: 'फाइव-स्टार मार्गदर्शन',
-    captionEn: '“Thoughtful, detailed predictions with patience and genuine concern.”',
-    captionHi: '“धैर्य, विनम्रता और गहराई से की गई सटीक भविष्यवाणी व मार्गदर्शन।”',
+    labelEn: 'Five-Star Care',
+    labelHi: 'फाइव-स्टार अनुभव',
+    captionEn: '“Thoughtful, patient & deeply accurate predictions.”',
+    captionHi: '“धैर्य और गहराई से की गई सटीक भविष्यवाणी।”',
     regionEn: 'Global Client',
     regionHi: 'ग्लोबल क्लाइंट',
   },
 ];
 
+// Balanced 6-card fan arc positioning (spread index 0..5)
+const FAN_POSITIONS = [
+  { offset: -2.5, arc: 2, rot: -15, baseZ: 1 },
+  { offset: -1.5, arc: 0.9, rot: -9, baseZ: 2 },
+  { offset: -0.5, arc: 0.1, rot: -3, baseZ: 3 },
+  { offset: 0.5, arc: 0.1, rot: 3, baseZ: 4 },
+  { offset: 1.5, arc: 0.9, rot: 9, baseZ: 3 },
+  { offset: 2.5, arc: 2, rot: 15, baseZ: 2 },
+];
+
 export default function ReviewsSection({ lang = 'en' }) {
   const isHindi = lang === 'hi';
+  const [frontIndex, setFrontIndex] = useState(2);
   const [activeIndex, setActiveIndex] = useState(null);
   const touchStartX = useRef(null);
 
   const isOpen = activeIndex !== null;
 
   const openViewer = (index) => {
+    setFrontIndex(index);
     setActiveIndex(index);
   };
 
@@ -79,20 +91,36 @@ export default function ReviewsSection({ lang = 'en' }) {
     setActiveIndex(null);
   };
 
-  const goPrev = () => {
-    setActiveIndex((prev) => (prev === null ? 0 : (prev - 1 + REVIEWS_DATA.length) % REVIEWS_DATA.length));
+  const goPrevPopup = () => {
+    setActiveIndex((prev) => {
+      const next = prev === null ? 0 : (prev - 1 + REVIEWS_DATA.length) % REVIEWS_DATA.length;
+      setFrontIndex(next);
+      return next;
+    });
   };
 
-  const goNext = () => {
-    setActiveIndex((prev) => (prev === null ? 0 : (prev + 1) % REVIEWS_DATA.length));
+  const goNextPopup = () => {
+    setActiveIndex((prev) => {
+      const next = prev === null ? 0 : (prev + 1) % REVIEWS_DATA.length;
+      setFrontIndex(next);
+      return next;
+    });
+  };
+
+  const cycleDeckPrev = () => {
+    setFrontIndex((prev) => (prev - 1 + REVIEWS_DATA.length) % REVIEWS_DATA.length);
+  };
+
+  const cycleDeckNext = () => {
+    setFrontIndex((prev) => (prev + 1) % REVIEWS_DATA.length);
   };
 
   useEffect(() => {
     if (!isOpen) return undefined;
     const onKeyDown = (event) => {
       if (event.key === 'Escape') closeViewer();
-      if (event.key === 'ArrowLeft') goPrev();
-      if (event.key === 'ArrowRight') goNext();
+      if (event.key === 'ArrowLeft') goPrevPopup();
+      if (event.key === 'ArrowRight') goNextPopup();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -106,12 +134,13 @@ export default function ReviewsSection({ lang = 'en' }) {
     if (touchStartX.current === null) return;
     const endX = event.changedTouches[0]?.clientX ?? touchStartX.current;
     const deltaX = touchStartX.current - endX;
-    if (deltaX > 36) goNext();
-    if (deltaX < -36) goPrev();
+    if (deltaX > 36) goNextPopup();
+    if (deltaX < -36) goPrevPopup();
     touchStartX.current = null;
   };
 
   const activeReview = isOpen ? REVIEWS_DATA[activeIndex] : null;
+  const frontReview = REVIEWS_DATA[frontIndex];
 
   return (
     <section id="reviews" className="reviews-section">
@@ -127,44 +156,90 @@ export default function ReviewsSection({ lang = 'en' }) {
           <p>
             {isHindi
               ? 'ग्राहकों की निजता हेतु नंबर व अन्य विवरण ब्लर किए गए हैं। पढ़ने के लिए किसी भी कार्ड पर क्लिक करें।'
-              : 'Real WhatsApp feedback from consultations across India & abroad. Personal numbers & details are blurred for privacy — click any card to view.'}
+              : 'Real WhatsApp feedback from consultations across India & abroad. Personal numbers & details are blurred for privacy — tap any card to open.'}
           </p>
         </div>
 
-        <div className="reviews-grid">
-          {REVIEWS_DATA.map((item, idx) => (
+        {/* Fanned Playing-Card Deck */}
+        <div className="reviews-fan-stage">
+          <div className="reviews-fan-deck" role="list" aria-label={isHindi ? 'ग्राहक रिव्यू कार्ड्स' : 'Client review cards'}>
+            {REVIEWS_DATA.map((item, idx) => {
+              const fan = FAN_POSITIONS[idx];
+              const isFront = idx === frontIndex;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="listitem"
+                  className={`review-fan-card ${isFront ? 'is-front' : ''}`}
+                  style={{
+                    '--fan-offset': fan.offset,
+                    '--fan-arc': fan.arc,
+                    '--fan-rot': `${fan.rot}deg`,
+                    zIndex: isFront ? 12 : fan.baseZ,
+                  }}
+                  onMouseEnter={() => setFrontIndex(idx)}
+                  onClick={() => openViewer(idx)}
+                  aria-label={isHindi ? `${item.labelHi} रिव्यू खोलें` : `Open review: ${item.labelEn}`}
+                >
+                  <div className="review-fan-inner">
+                    <div className="review-fan-screen">
+                      <img src={item.image} alt={isHindi ? item.labelHi : item.labelEn} loading="lazy" />
+                      <span className="review-fan-tap">
+                        <MessageSquareQuote size={11} />
+                        {isHindi ? 'पढ़ें' : 'Read'}
+                      </span>
+                    </div>
+                    <div className="review-fan-footer">
+                      <div className="review-fan-stars" aria-hidden="true">
+                        {[0, 1, 2, 3, 4].map((star) => (
+                          <Star key={star} size={10} fill="currentColor" />
+                        ))}
+                      </div>
+                      <strong className="review-fan-title">
+                        {isHindi ? item.labelHi : item.labelEn}
+                      </strong>
+                      <p className="review-fan-quote">
+                        {isHindi ? item.captionHi : item.captionEn}
+                      </p>
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="reviews-fan-controls">
             <button
-              key={item.id}
               type="button"
-              className="review-shot-card glass-card"
-              onClick={() => openViewer(idx)}
-              aria-label={isHindi ? `${item.labelHi} रिव्यू खोलें` : `Open review: ${item.labelEn}`}
+              className="review-deck-arrow"
+              onClick={cycleDeckPrev}
+              aria-label={isHindi ? 'पिछला कार्ड' : 'Previous card'}
             >
-              <div className="review-shot-thumb">
-                <img
-                  src={item.image}
-                  alt={isHindi ? item.labelHi : item.labelEn}
-                  loading="lazy"
-                />
-                <span className="review-shot-pill">
-                  <MessageSquareQuote size={12} />
-                  {isHindi ? 'रिव्यू देखें' : 'Read Review'}
-                </span>
-              </div>
-              <div className="review-shot-meta">
-                <div className="review-shot-stars" aria-hidden="true">
-                  {[0, 1, 2, 3, 4].map((star) => (
-                    <Star key={star} size={12} fill="currentColor" />
-                  ))}
-                  <span>{isHindi ? item.regionHi : item.regionEn}</span>
-                </div>
-                <p className="review-shot-quote">{isHindi ? item.captionHi : item.captionEn}</p>
-              </div>
+              <ChevronLeft size={16} />
             </button>
-          ))}
+            <button
+              type="button"
+              className="review-deck-pill"
+              onClick={() => openViewer(frontIndex)}
+            >
+              <span>{frontIndex + 1} / {REVIEWS_DATA.length}</span>
+              <strong>{isHindi ? frontReview.labelHi : frontReview.labelEn}</strong>
+              <small>{isHindi ? 'खोलें →' : 'Open →'}</small>
+            </button>
+            <button
+              type="button"
+              className="review-deck-arrow"
+              onClick={cycleDeckNext}
+              aria-label={isHindi ? 'अगला कार्ड' : 'Next card'}
+            >
+              <ChevronRight size={16} />
+            </button>
+          </div>
         </div>
       </div>
 
+      {/* Compact Non-Fullscreen Sliding Popup */}
       {isOpen && activeReview && (
         <div
           className="review-popup-backdrop"
@@ -202,7 +277,7 @@ export default function ReviewsSection({ lang = 'en' }) {
               <button
                 type="button"
                 className="review-slider-arrow is-prev"
-                onClick={goPrev}
+                onClick={goPrevPopup}
                 aria-label={isHindi ? 'पिछला रिव्यू' : 'Previous review'}
               >
                 <ChevronLeft size={16} />
@@ -225,7 +300,7 @@ export default function ReviewsSection({ lang = 'en' }) {
               <button
                 type="button"
                 className="review-slider-arrow is-next"
-                onClick={goNext}
+                onClick={goNextPopup}
                 aria-label={isHindi ? 'अगला रिव्यू' : 'Next review'}
               >
                 <ChevronRight size={16} />
@@ -241,7 +316,10 @@ export default function ReviewsSection({ lang = 'en' }) {
                     role="tab"
                     aria-selected={idx === activeIndex}
                     className={`review-popup-dot ${idx === activeIndex ? 'is-active' : ''}`}
-                    onClick={() => setActiveIndex(idx)}
+                    onClick={() => {
+                      setActiveIndex(idx);
+                      setFrontIndex(idx);
+                    }}
                     aria-label={`Review ${idx + 1}`}
                   />
                 ))}
