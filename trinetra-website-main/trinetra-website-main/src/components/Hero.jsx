@@ -43,25 +43,22 @@ export default function Hero({ content, onBookClick }) {
     <header className="hero-section" id="hero-section" ref={heroRef}>
       <div className="hero-artwork" aria-hidden="true" />
 
-      <div className="hero-top-invocation">
-        <div className="hero-devi-corner" aria-label="Maa Nanda Devi and Maa Dhari Devi reverence">
-          <span>जय माँ नन्दा देवी • जय माँ धारी देवी</span>
-          <small>Maa Nanda Devi &amp; Maa Dhari Devi</small>
-        </div>
-
-        <div className="hero-mantra-title" aria-label="Durga Saptashati Mantra">
-          <span className="hero-shree-symbol" aria-hidden="true">॥ श्री ॥</span>
-          <h2 className="hero-mantra-text">
-            सर्वबाधाविनिर्मुक्तो धनधान्यसुतान्वितः ।
-            <br />
-            मनुष्यो मत्प्रसादेन भविष्यति न संशयः ॥
-          </h2>
-          <span className="hero-mantra-source">— श्री दुर्गा सप्तशती</span>
-        </div>
+      <div className="hero-devi-corner" aria-label="Maa Nanda Devi and Maa Dhari Devi reverence">
+        <span>जय माँ नन्दा देवी • जय माँ धारी देवी</span>
+        <small>Maa Nanda Devi &amp; Maa Dhari Devi</small>
       </div>
 
       <div className="hero-main-row">
         <div className="hero-content">
+          <div className="hero-mantra-title" aria-label="Durga Saptashati Mantra">
+            <span className="hero-shree-symbol" aria-hidden="true">॥ श्री ॥</span>
+            <p className="hero-mantra-text">
+              सर्वबाधाविनिर्मुक्तो धनधान्यसुतान्वितः ।
+              <br />
+              मनुष्यो मत्प्रसादेन भविष्यति न संशयः ॥
+            </p>
+          </div>
+
           <span className="hero-kicker">{content.hero.badge}</span>
 
           <h1 className="hero-headline font-serif">

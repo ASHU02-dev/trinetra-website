@@ -332,29 +332,17 @@ b, strong { font-weight: 500; }
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  justify-content: flex-start;
-  gap: clamp(16px, 2.6vh, 26px);
-  min-height: clamp(600px, 84svh, 780px);
-  padding: clamp(68px, 8vh, 80px) clamp(24px, 6vw, 88px) clamp(44px, 6vh, 64px);
+  justify-content: center;
+  min-height: clamp(620px, 92svh, 820px);
+  padding: clamp(84px, 11vh, 112px) clamp(24px, 6vw, 88px) clamp(48px, 6vh, 72px);
   background: var(--page-gradient);
-}
-
-.hero-top-invocation {
-  position: relative;
-  z-index: 3;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid color-mix(in srgb, var(--border-color) 55%, transparent);
 }
 
 .hero-devi-corner {
   position: absolute;
-  top: 0;
-  right: 0;
+  top: clamp(68px, 8.5vh, 80px);
+  right: clamp(24px, 5vw, 68px);
+  z-index: 3;
   display: inline-flex;
   flex-direction: column;
   align-items: flex-end;
@@ -375,14 +363,14 @@ b, strong { font-weight: 500; }
 .hero-mantra-title {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   gap: 3px;
-  max-width: 600px;
+  margin-bottom: 18px;
 }
 
 .hero-shree-symbol {
-  font-size: clamp(14px, 1.4vw, 17px);
+  font-size: 16px;
   font-weight: 700;
   color: var(--accent-primary);
   line-height: 1.2;
@@ -391,22 +379,15 @@ b, strong { font-weight: 500; }
 
 .hero-mantra-text {
   color: var(--heading-color);
-  font-size: clamp(13.5px, 1.3vw, 16.5px);
+  font-size: clamp(16px, 1.55vw, 19px);
   font-weight: 600;
   line-height: 1.48;
   margin: 0;
 }
 
-.hero-mantra-source {
-  font-size: 10.5px;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
 .hero-main-row {
   position: relative;
   z-index: 3;
-  flex: 1;
   display: flex;
   align-items: center;
   width: 100%;
@@ -422,8 +403,8 @@ b, strong { font-weight: 500; }
   z-index: 0;
   pointer-events: none;
   background-image: url('/images/hero-temple-no-horizon-line.png');
-  background-position: right 84%;
-  background-size: auto min(72svh, 46vw);
+  background-position: right center;
+  background-size: auto min(88svh, 54vw);
   background-repeat: no-repeat;
   mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent var(--hero-y-x), #000 var(--hero-fade-end), #000 100%);
@@ -438,8 +419,8 @@ b, strong { font-weight: 500; }
   pointer-events: none;
   background-image: url('/images/hero-grass-shifted.png');
   background-repeat: no-repeat;
-  background-size: auto min(72svh, 46vw);
-  background-position: var(--hero-grass-start) 84%;
+  background-size: auto min(88svh, 54vw);
+  background-position: var(--hero-grass-start) center;
   opacity: 0.4;
   -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent var(--hero-y-x), #000 var(--hero-fade-end), #000 100%);
   mask-image: linear-gradient(90deg, transparent 0, transparent var(--hero-y-x), #000 var(--hero-fade-end), #000 100%);
@@ -1893,15 +1874,10 @@ select.input-bespoke option {
 
 @media (max-width: 768px) {
   .hero-section {
-    min-height: 68svh;
+    min-height: 66svh;
     padding: 58px 16px 0;
-    gap: 14px;
+    gap: 10px;
     justify-content: flex-start;
-  }
-  .hero-top-invocation {
-    align-items: center;
-    gap: 5px;
-    padding-bottom: 10px;
   }
   .hero-devi-corner {
     position: static;
@@ -1912,20 +1888,17 @@ select.input-bespoke option {
     display: none;
   }
   .hero-mantra-title {
-    width: 100%;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
     gap: 2px;
+    margin-bottom: 12px;
   }
   .hero-shree-symbol {
-    font-size: 14px;
+    font-size: 13.5px;
   }
   .hero-mantra-text {
-    font-size: 12.5px;
+    font-size: 13px;
     line-height: 1.45;
-  }
-  .hero-mantra-source {
-    font-size: 10px;
   }
   .hero-artwork,
   .hero-section::before,

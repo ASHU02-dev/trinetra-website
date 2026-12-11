@@ -64,6 +64,7 @@ export default function Navbar({ lang, setLang, currency, setCurrency, content, 
   }, []);
 
   const navItems = [
+    { id: 'home', label: lang === 'hi' ? 'होम' : 'Home', href: '#/home' },
     { id: 'services', label: content.nav.services, href: '#/services' },
     { id: 'kundli', label: content.nav.kundli, href: '#/kundli' },
     { id: 'milan', label: content.nav.milan, href: '#/milan' },
